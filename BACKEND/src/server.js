@@ -4,7 +4,9 @@ import { connectDB } from "./config/db.js";
 import dotenv from "dotenv";
 import rateLimiter from "./middleware/rateLimiter.js";
 
-import cors from "cors"
+import cors from "cors";
+//we add this two lines of codes for the static serving 
+
 
 dotenv.config();
 
@@ -33,6 +35,8 @@ app.use(rateLimiter);
 // })
 
 app.use("/api/v1/notes", notesRoutes);
+
+
 
 connectDB().then(() =>{
   app.listen(PORT, () => {
